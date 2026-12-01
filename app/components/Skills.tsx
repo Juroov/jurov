@@ -6,9 +6,9 @@ import SpotlightCard from "./react-bits/SpotlightCard";
 import SectionHeading from "./SectionHeading";
 
 const categories = [
-  { id: "development", label: "Development", title: "Frontend & app development", symbol: "</>", description: "Components to complete products.", context: "FitPlay, HakotLahat, and client websites.", skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML & CSS", "Tailwind CSS", "Flutter", "Supabase", "Firebase", "App Development", "Web Development"] },
+  { id: "development", label: "Development", title: "Frontend & app development", symbol: "</>", description: "Components to complete products.", context: "FitPlay, HakotLahat, and client websites.", skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS", "Tailwind CSS", "REST APIs", "Flutter", "Supabase", "Firebase", "App Development", "Web Development"] },
   { id: "design", label: "Design", title: "UI/UX & prototyping", symbol: "✳", description: "Clear, intuitive interfaces.", context: "Web and mobile, from wireframes to screens.", skills: ["Figma", "Wireframing", "User interface design", "User experience design", "Design systems", "Responsive design"] },
-  { id: "tools", label: "Tools", title: "Tools & collaboration", symbol: "⌘", description: "Organized, collaborative workflows.", context: "Version control, handoffs, and deployment.", skills: ["Git & GitHub", "VS Code", "Notion", "Agile / Scrum", "SDLC", "Technical documentation"] },
+  { id: "tools", label: "Tools", title: "Tools & collaboration", symbol: "⌘", description: "Organized, collaborative workflows.", context: "Version control, handoffs, and deployment.", skills: ["Git & GitHub", "DevOps", "CI/CD pipelines", "GitHub Actions", "Docker", "Vercel", "VS Code", "Notion", "Agile / Scrum", "SDLC", "Technical documentation"] },
   { id: "hardware", label: "Hardware", title: "Hardware & embedded systems", symbol: "⌁", description: "Code meets hardware.", context: "RFID parking and flood detection systems.", skills: ["Arduino Uno / Nano", "ESP32", "C / C++", "Microcontroller interfacing", "RFID (RC522)", "Sensors", "Circuit prototyping", "Serial communication"] },
 ];
 

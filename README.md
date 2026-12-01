@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Site views
+
+The footer shows a shared page-view total for the portfolio. Each full load or navigation to another portfolio page adds one view.
+
+Connect an Upstash Redis database and set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in the Vercel production environment or `.env.local` for development. Keep these values server-side. Use a separate database for development and previews to keep their traffic out of the production total. The footer begins counting once credentials are available and shows “Site views unavailable” if the database cannot be reached.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

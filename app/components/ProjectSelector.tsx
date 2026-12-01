@@ -4,162 +4,7 @@ import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { motion } from "framer-motion";
 import SpotlightCard from "./react-bits/SpotlightCard";
-import TiltedCard from "./react-bits/TiltedCard";
-
-type Screenshot = {
-  src: string;
-  alt: string;
-  caption: string;
-  width: number;
-  height: number;
-};
-
-type Project = {
-  id: string;
-  title: string;
-  category: string;
-  kind: "mobile" | "web";
-  lead: string;
-  description: string;
-  role: string;
-  points: string[];
-  stack: string[];
-  href: string;
-  action: string;
-  screenshots: Screenshot[];
-};
-
-const projects: Project[] = [
-  {
-    id: "fitplay",
-    title: "FitPlay",
-    category: "Mobile app",
-    kind: "mobile",
-    lead: "Stay on plan.",
-    description:
-      "Workout planning and tracking, from weekly splits to session history.",
-    role: "Product design & Flutter development",
-    points: [
-      "Weekly splits and daily routines",
-      "Sets, weights, and session timing",
-      "Training history and consistency",
-    ],
-    stack: ["Flutter", "Firebase"],
-    href: "https://github.com/Juroov/FitPlay",
-    action: "View GitHub",
-    screenshots: [
-      {
-        src: "/fitplay-today.png",
-        alt: "FitPlay Today screen showing the week, recovery day, and upcoming programs",
-        caption: "Today",
-        width: 965,
-        height: 2048,
-      },
-      {
-        src: "/fitplay-schedule.png",
-        alt: "FitPlay Schedule screen showing the weekly workout split",
-        caption: "Weekly plan",
-        width: 972,
-        height: 2048,
-      },
-    ],
-  },
-  {
-    id: "hakotlahat",
-    title: "HakotLahat",
-    category: "Full-stack web app",
-    kind: "web",
-    lead: "Smarter waste collection.",
-    description:
-      "Waste reporting and pickup coordination for residents, drivers, and administrators.",
-    role: "Frontend architecture & UI design",
-    points: [
-      "Photo-based waste reports",
-      "AI-assisted classification",
-      "Collection routes and request tracking",
-    ],
-    stack: ["Next.js", "Supabase", "Gemini AI"],
-    href: "https://www.hakotlahat.com/",
-    action: "Visit live site",
-    screenshots: [
-      {
-        src: "/real-hakot.png",
-        alt: "HakotLahat homepage with a pickup request and dashboard preview",
-        caption: "Homepage and dashboard preview",
-        width: 1485,
-        height: 985,
-      },
-    ],
-  },
-  {
-    id: "kuya-juan",
-    title: "Kuya Juan",
-    category: "Client website",
-    kind: "web",
-    lead: "Approachable financial planning.",
-    description:
-      "An advisor portfolio with clear services, planning steps, and consultation enquiries.",
-    role: "Web design & frontend development",
-    points: [
-      "Advisor profile and services",
-      "Step-by-step consultations",
-      "Clear contact options",
-    ],
-    stack: ["Next.js", "Tailwind CSS", "Vercel"],
-    href: "https://clients-portfolio.vercel.app/",
-    action: "Visit live site",
-    screenshots: [
-      {
-        src: "/real-juan.png",
-        alt: "Kuya Juan financial advisor website homepage",
-        caption: "Homepage",
-        width: 1485,
-        height: 985,
-      },
-      {
-        src: "/real-juan-how.png",
-        alt: "Kuya Juan website explaining the financial planning process",
-        caption: "The planning process",
-        width: 1024,
-        height: 595,
-      },
-    ],
-  },
-  {
-    id: "fro-solar",
-    title: "FRO Solar",
-    category: "Client website",
-    kind: "web",
-    lead: "A clearer path to solar.",
-    description:
-      "A Philippine solar company's website, from system guides to quote enquiries.",
-    role: "Brand direction, frontend & deployment",
-    points: [
-      "Systems and installation showcase",
-      "Simple solar guides",
-      "Quote enquiries",
-    ],
-    stack: ["Next.js", "TypeScript", "Framer Motion"],
-    href: "https://frosolar.vercel.app/",
-    action: "Visit live site",
-    screenshots: [
-      {
-        src: "/frosolar-hero.png",
-        alt: "FRO Solar homepage introducing solar installation services",
-        caption: "Homepage",
-        width: 1920,
-        height: 953,
-      },
-      {
-        src: "/frosolar-services.png",
-        alt: "FRO Solar page explaining how solar panels work",
-        caption: "How solar works",
-        width: 1920,
-        height: 953,
-      },
-    ],
-  },
-];
+import { projects } from "./project-data";
 
 export default function ProjectSelector() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -169,6 +14,7 @@ export default function ProjectSelector() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const project = projects[activeIndex];
   const screenshot = project.screenshots[screenshotIndex] ?? project.screenshots[0];
+  const hasMultipleScreenshots = project.screenshots.length > 1;
 
   function selectProject(index: number) {
     if (index === activeIndex) return;
@@ -204,6 +50,12 @@ export default function ProjectSelector() {
     tabRefs.current[nextIndex]?.focus();
   }
 
+  const previewButton = (
+    <button className="bits-open-preview" type="button" onClick={() => dialogRef.current?.showModal()}>
+      View full screen <span aria-hidden="true">⤢</span>
+    </button>
+  );
+
   return (
     <div className="work-gallery">
       <div className="work-tabs" role="tablist" aria-label="Select a project">
@@ -224,7 +76,7 @@ export default function ProjectSelector() {
             {index === activeIndex && <motion.span className="bits-project-tab-active" layoutId="project-tab" transition={{ type: "spring", stiffness: 350, damping: 32 }} />}
             <span className="work-tab-number" aria-hidden="true">{item.kind === "mobile" ? "✳" : "↗"}</span>
             <span className="work-tab-label">
-              <strong>{item.title}</strong>
+              <strong>{item.tabTitle ?? item.title}</strong>
               <small>{item.category}</small>
             </span>
           </button>
@@ -235,23 +87,14 @@ export default function ProjectSelector() {
         <article
           key={project.id}
           id="work-project-panel"
-          className={`work-featured work-featured--${project.id}${project.kind === "web" ? " work-featured--web" : ""}`}
+          className={`work-featured${project.kind === "web" ? " work-featured--web" : ""}`}
           role="tabpanel"
           aria-labelledby={`work-tab-${project.id}`}
           tabIndex={0}
         >
           <div className="work-featured-copy">
-            <p className="work-project-type">{project.category}</p>
             <h3>{project.title}</h3>
-            <p className="work-featured-lead">{project.lead}</p>
             <p className="work-description">{project.description}</p>
-            <p className="work-role"><span>My role</span>{project.role}</p>
-            <ul className="work-points">
-              {project.points.map((point) => <li key={point}>{point}</li>)}
-            </ul>
-            <div className="work-stack" aria-label="Technologies used">
-              {project.stack.map((technology) => <span key={technology}>{technology}</span>)}
-            </div>
             <a
               className="work-primary-link"
               href={project.href}
@@ -267,41 +110,63 @@ export default function ProjectSelector() {
           >
             {project.kind === "web" ? (
               <div className="bits-project-web-gallery">
-                <div className="bits-browser-chrome" aria-hidden="true"><span /><span /><span /><small>{project.title}</small><span>↗</span></div>
-                <TiltedCard containerHeight="360px" imageHeight="100%" imageWidth="100%" containerWidth="100%"
-                  rotateAmplitude={5} scaleOnHover={1.01} glare={0.08} showTooltip={false} gyroscope={false} intro={false} radius={10} shadow={0.1} className="bits-project-tilt">
-                  <Image key={screenshot.src} src={screenshot.src} alt={screenshot.alt} fill sizes="(max-width: 700px) 90vw, 650px" className="bits-project-screen" />
-                </TiltedCard>
-                <div className="bits-screenshot-picker" role="group" aria-label={`${project.title} screenshots`}>
-                  {project.screenshots.map((shot, index) => <button key={shot.src} type="button" aria-pressed={index === screenshotIndex}
-                    onClick={() => setScreenshotIndex(index)}>{shot.caption}<span aria-hidden="true">{index === screenshotIndex ? "●" : "○"}</span></button>)}
-                </div>
-              </div>
-            ) : project.screenshots.map((screenshot, index) => (
-              <figure
-                className={project.kind === "mobile"
-                  ? `work-phone${index === 1 ? " work-phone--schedule" : ""}`
-                  : `work-browser work-browser--${index === 0 ? "primary" : "secondary"}`}
-                key={screenshot.src}
-              >
                 <Image
+                  key={screenshot.src}
                   src={screenshot.src}
                   alt={screenshot.alt}
                   width={screenshot.width}
                   height={screenshot.height}
-                  sizes={project.kind === "mobile"
-                    ? "(max-width: 640px) 42vw, 235px"
-                    : index === 0
-                      ? "(max-width: 900px) 85vw, 560px"
-                      : "(max-width: 900px) 68vw, 390px"}
+                  sizes="(max-width: 760px) 90vw, (max-width: 1400px) 46vw, 650px"
+                  className="bits-project-screen"
                 />
-                <figcaption>{screenshot.caption}</figcaption>
-              </figure>
-            ))}
-            <button className="bits-open-preview" type="button" onClick={() => dialogRef.current?.showModal()}>
-              View full screen <span aria-hidden="true">⤢</span>
-            </button>
+                <div className="bits-project-toolbar">
+                  {hasMultipleScreenshots ? (
+                    <div className="bits-screenshot-picker" role="group" aria-label={`${project.title} screenshots`}>
+                      {project.screenshots.map((shot, index) => <button key={shot.src} type="button" aria-pressed={index === screenshotIndex}
+                        onClick={() => setScreenshotIndex(index)}>{shot.caption}<span aria-hidden="true">{index === screenshotIndex ? "●" : "○"}</span></button>)}
+                    </div>
+                  ) : <p className="bits-screenshot-caption">{screenshot.caption}</p>}
+                  {previewButton}
+                </div>
+              </div>
+            ) : (
+              <>
+                {project.screenshots.map((screenshot, index) => (
+                  <figure
+                    className={`work-phone${index === 1 ? " work-phone--schedule" : ""}`}
+                    key={screenshot.src}
+                  >
+                    <Image
+                      src={screenshot.src}
+                      alt={screenshot.alt}
+                      width={screenshot.width}
+                      height={screenshot.height}
+                      sizes="(max-width: 640px) 42vw, 235px"
+                    />
+                    <figcaption>{screenshot.caption}</figcaption>
+                  </figure>
+                ))}
+                {previewButton}
+              </>
+            )}
           </div>
+          <details className="work-disclosure work-featured-details">
+            <summary>Project details<span className="work-disclosure-arrow" aria-hidden="true" /></summary>
+            <div className="work-disclosure-content">
+              <div>
+                {project.role && <p className="work-role"><span className="work-project-type">My role</span>{project.role}</p>}
+                <ul className="work-points">
+                  {project.points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+              </div>
+              <div>
+                <p className="work-project-type">Tech stack</p>
+                <ul className="work-stack" aria-label="Technologies used">
+                  {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
+                </ul>
+              </div>
+            </div>
+          </details>
         </article>
 
         {waveKey > 0 && (
@@ -327,7 +192,7 @@ export default function ProjectSelector() {
       <dialog className="bits-project-dialog" ref={dialogRef} aria-labelledby="project-preview-title"
         onClick={(event) => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}
         onKeyDown={(event) => {
-          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          if (hasMultipleScreenshots && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
             event.preventDefault();
             const direction = event.key === "ArrowRight" ? 1 : -1;
             setScreenshotIndex(index => (index + direction + project.screenshots.length) % project.screenshots.length);
@@ -338,11 +203,12 @@ export default function ProjectSelector() {
         </div>
         <div className="bits-dialog-stage"><Image key={screenshot.src} src={screenshot.src} alt={screenshot.alt}
           width={screenshot.width} height={screenshot.height} sizes="(max-width: 760px) 95vw, 1100px" className="bits-lightbox-image" /></div>
-        <div className="bits-dialog-footer"><button type="button" aria-label="Previous screenshot" disabled={project.screenshots.length === 1}
-          onClick={() => setScreenshotIndex(index => (index - 1 + project.screenshots.length) % project.screenshots.length)}>←</button>
-          <p aria-live="polite">{screenshot.caption}<span>{screenshotIndex + 1} / {project.screenshots.length}</span></p>
-          <button type="button" aria-label="Next screenshot" disabled={project.screenshots.length === 1}
-            onClick={() => setScreenshotIndex(index => (index + 1) % project.screenshots.length)}>→</button>
+        <div className="bits-dialog-footer">
+          {hasMultipleScreenshots && <button type="button" aria-label="Previous screenshot"
+            onClick={() => setScreenshotIndex(index => (index - 1 + project.screenshots.length) % project.screenshots.length)}>←</button>}
+          <p aria-live="polite">{screenshot.caption}{hasMultipleScreenshots && <span>{screenshotIndex + 1} / {project.screenshots.length}</span>}</p>
+          {hasMultipleScreenshots && <button type="button" aria-label="Next screenshot"
+            onClick={() => setScreenshotIndex(index => (index + 1) % project.screenshots.length)}>→</button>}
         </div>
       </dialog>
     </div>

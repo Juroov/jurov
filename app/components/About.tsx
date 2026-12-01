@@ -2,6 +2,7 @@ import SpotlightCard from "./react-bits/SpotlightCard";
 import AnimatedContent from "./react-bits/AnimatedContent";
 import CountUp from "./react-bits/CountUp";
 import SectionHeading from "./SectionHeading";
+import { projects } from "./project-data";
 
 export default function About() {
   return (
@@ -24,7 +25,7 @@ export default function About() {
           </AnimatedContent>
         </div>
         <AnimatedContent className="bits-stats">
-          <div><strong><CountUp to={4} duration={1.2} /></strong><span>Featured projects</span><small>Websites and a mobile app</small></div>
+          <div><strong><CountUp to={projects.length} duration={1.2} /></strong><span>Featured projects</span><small>Websites and a mobile app</small></div>
           <div><strong><CountUp to={1} duration={1} /></strong><span>Industry internship</span><small>PRIME Philippines</small></div>
           <div><strong><CountUp from={2020} to={2027} separator="" duration={1.4} /></strong><span>Expected graduation</span><small>BS Computer Engineering</small></div>
         </AnimatedContent>
