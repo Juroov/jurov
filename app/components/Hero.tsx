@@ -1,10 +1,13 @@
 import Image from "next/image";
 import KnowMore from "./KnowMore";
+import { crescentsLab } from "./project-data";
 import BlurText from "./react-bits/BlurText";
 import RotatingText from "./react-bits/RotatingText";
-import TiltedCard from "./react-bits/TiltedCard";
 import Magnet from "./react-bits/Magnet";
 import AnimatedContent from "./react-bits/AnimatedContent";
+import TiltedCard from "./react-bits/TiltedCard";
+
+const [crescentsLabPreview] = crescentsLab.screenshots;
 
 export default function Hero() {
   return (
@@ -35,24 +38,45 @@ export default function Hero() {
           </AnimatedContent>
         </div>
         <AnimatedContent className="bits-stage" delay={0.2}>
-          <div className="bits-stage-orbit bits-stage-orbit--one" aria-hidden="true" />
-          <div className="bits-stage-orbit bits-stage-orbit--two" aria-hidden="true" />
-          <span className="bits-stage-spark" aria-hidden="true">✳</span>
-          <TiltedCard containerHeight="100%" containerWidth="100%" imageHeight="100%" imageWidth="100%"
-            rotateAmplitude={7} scaleOnHover={1.015} glare={0.12} shadow={0.2}
-            gyroscope={false} intro={false} showTooltip={false} radius={24} className="bits-stage-tilt">
-            <div className="bits-stage-card">
-              <div className="bits-stage-top"><span className="bits-status-dot" /> Design + development <span aria-hidden="true">↗</span></div>
-              <div className="bits-stage-screens">
-                <Image src="/fitplay-today.png" alt="FitPlay daily training dashboard" width={965} height={2048} sizes="(max-width: 600px) 40vw, 220px" loading="eager" />
-                <Image src="/fitplay-schedule.png" alt="FitPlay weekly workout planner" width={972} height={2048} sizes="(max-width: 600px) 40vw, 220px" loading="eager" />
+          <TiltedCard
+            className="bits-stage-tilt"
+            containerHeight="auto"
+            imageHeight="auto"
+            imageWidth="100%"
+            rotateAmplitude={7}
+            scaleOnHover={1.015}
+            glare={0.12}
+            shadow={0.2}
+            gyroscope={false}
+            intro={false}
+            showTooltip={false}
+            radius={20}
+          >
+            <a
+              className="bits-stage-card"
+              href={crescentsLab.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit the ${crescentsLab.title} website (opens in a new tab)`}
+            >
+              <Image
+                className="bits-stage-preview"
+                src={crescentsLabPreview.src}
+                alt={crescentsLabPreview.alt}
+                width={crescentsLabPreview.width}
+                height={crescentsLabPreview.height}
+                sizes="(max-width: 528px) calc(100vw - 48px), (max-width: 950px) 480px, (max-width: 1100px) 40vw, 525px"
+                loading="eager"
+              />
+              <div className="bits-stage-caption">
+                <div>
+                  <small>A RECENT BUILD</small>
+                  <strong>{crescentsLab.title}</strong>
+                </div>
+                <span className="bits-stage-arrow" aria-hidden="true">↗</span>
               </div>
-              <div className="bits-stage-caption"><div><small>A RECENT BUILD</small><strong>FitPlay<span>Workout planner & tracker</span></strong></div>
-                <a href="#projects" aria-label="Explore the FitPlay project"><span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
+            </a>
           </TiltedCard>
-          <div className="bits-stage-sticker"><span aria-hidden="true">✦</span> Made with intention.</div>
         </AnimatedContent>
       </div>
       <div className="bits-hero-bottom"><span>Bulacan, Philippines</span><a href="#projects">PROJECTS <span aria-hidden="true">↓</span></a><span>Design + Code</span></div>

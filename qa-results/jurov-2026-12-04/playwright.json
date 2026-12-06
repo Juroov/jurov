@@ -1,0 +1,442 @@
+{
+  "project": "jurov",
+  "baseCommit": "7aceb8b",
+  "includedWorkingTreeEdits": true,
+  "scope": "Local portfolio pages, project previews, browser interactions, and mocked integrations",
+  "serverMode": "production",
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "playwright": "1.61.1",
+  "browser": "Chromium 149.0.7827.55",
+  "summary": {
+    "total": 36,
+    "passed": 35,
+    "failed": 1
+  },
+  "results": [
+    {
+      "id": "B01",
+      "name": "No uncaught page or console errors",
+      "outcome": "passed",
+      "ms": 0,
+      "evidence": {
+        "uncaughtPageOrConsoleErrors": 0
+      }
+    },
+    {
+      "id": "C01",
+      "name": "Empty contact form stays on the page",
+      "outcome": "passed",
+      "ms": 687,
+      "evidence": {
+        "draftsOpened": 0,
+        "missingNameFlagged": true
+      }
+    },
+    {
+      "id": "C02",
+      "name": "Malformed email is blocked",
+      "outcome": "passed",
+      "ms": 629,
+      "evidence": {
+        "draftsOpened": 0,
+        "malformedEmailFlagged": true
+      }
+    },
+    {
+      "id": "C03",
+      "name": "Valid contact form creates an encoded Gmail draft",
+      "outcome": "passed",
+      "ms": 524,
+      "evidence": {
+        "intercepted": true,
+        "host": "mail.google.com",
+        "specialCharactersPreserved": true
+      }
+    },
+    {
+      "id": "C04",
+      "name": "Blank-after-trimming required fields are rejected",
+      "outcome": "failed",
+      "ms": 599,
+      "evidence": "Three spaces in both Name and Message pass validation and open 1 Gmail draft\n\n1 !== 0\n"
+    },
+    {
+      "id": "G01",
+      "name": "FitPlay gallery card and preview image",
+      "outcome": "passed",
+      "ms": 407,
+      "evidence": {
+        "heading": "FitPlay",
+        "images": [
+          {
+            "decoded": true,
+            "naturalWidth": 235,
+            "alt": "FitPlay Today screen showing the week, recovery day, and upcoming programs"
+          },
+          {
+            "decoded": true,
+            "naturalWidth": 235,
+            "alt": "FitPlay Schedule screen showing the weekly workout split"
+          }
+        ],
+        "projectHref": "https://github.com/Juroov/FitPlay"
+      }
+    },
+    {
+      "id": "G02",
+      "name": "BulSU MSC gallery card and preview image",
+      "outcome": "passed",
+      "ms": 227,
+      "evidence": {
+        "heading": "BulSU Microsoft Student Community",
+        "images": [
+          {
+            "decoded": true,
+            "naturalWidth": 650,
+            "alt": "BulSU Microsoft Student Community homepage with the headline Inspire. Teach. Promote."
+          }
+        ],
+        "projectHref": "https://bulsumsc.org/"
+      }
+    },
+    {
+      "id": "G03",
+      "name": "Crescents Lab gallery card and preview image",
+      "outcome": "passed",
+      "ms": 160,
+      "evidence": {
+        "heading": "Crescents Lab",
+        "images": [
+          {
+            "decoded": true,
+            "naturalWidth": 650,
+            "alt": "Crescents Lab homepage showing the perfume bottle and Create scents with love headline"
+          }
+        ],
+        "projectHref": "https://crescentslab.vercel.app/"
+      }
+    },
+    {
+      "id": "G04",
+      "name": "ArgoNavis gallery card and preview image",
+      "outcome": "passed",
+      "ms": 148,
+      "evidence": {
+        "heading": "ArgoNavis",
+        "images": [
+          {
+            "decoded": true,
+            "naturalWidth": 650,
+            "alt": "PRIME Philippines ArgoNavis sign-in screen with email and password fields"
+          }
+        ],
+        "projectHref": "https://github.com/prime-philippines/PRIME-Philippines-Intelligent-Fleet-and-Mobility-Management-System"
+      }
+    },
+    {
+      "id": "G05",
+      "name": "Margal Sports gallery card and preview image",
+      "outcome": "passed",
+      "ms": 206,
+      "evidence": {
+        "heading": "Margal Sports Center",
+        "images": [
+          {
+            "decoded": true,
+            "naturalWidth": 650,
+            "alt": "Margal Sports Center homepage with the headline Your game. Your rules. and a court diagram"
+          }
+        ],
+        "projectHref": "https://margal-sports.vercel.app/"
+      }
+    },
+    {
+      "id": "G06",
+      "name": "HakotLahat gallery card and preview image",
+      "outcome": "passed",
+      "ms": 153,
+      "evidence": {
+        "heading": "HakotLahat",
+        "images": [
+          {
+            "decoded": true,
+            "naturalWidth": 650,
+            "alt": "HakotLahat homepage with a pickup request and dashboard preview"
+          }
+        ],
+        "projectHref": "https://www.hakotlahat.com/"
+      }
+    },
+    {
+      "id": "G07",
+      "name": "Kuya Juan gallery card and preview image",
+      "outcome": "passed",
+      "ms": 168,
+      "evidence": {
+        "heading": "Kuya Juan",
+        "images": [
+          {
+            "decoded": true,
+            "naturalWidth": 650,
+            "alt": "Kuya Juan homepage with the Financial Kuya headline and consultation links"
+          }
+        ],
+        "projectHref": "https://clients-portfolio.vercel.app/"
+      }
+    },
+    {
+      "id": "G08",
+      "name": "FRO Solar gallery card and preview image",
+      "outcome": "passed",
+      "ms": 153,
+      "evidence": {
+        "heading": "FRO Solar",
+        "images": [
+          {
+            "decoded": true,
+            "naturalWidth": 650,
+            "alt": "FRO Solar homepage with rooftop panel installation and the Solar power for homes and businesses headline"
+          }
+        ],
+        "projectHref": "https://frosolar.vercel.app/"
+      }
+    },
+    {
+      "id": "G09",
+      "name": "Keyboard tab navigation wraps and updates focus",
+      "outcome": "passed",
+      "ms": 259,
+      "evidence": {
+        "wrap": "FitPlay → FRO Solar",
+        "home": "FitPlay"
+      }
+    },
+    {
+      "id": "G10",
+      "name": "Project details disclosure opens and closes",
+      "outcome": "passed",
+      "ms": 331,
+      "evidence": {
+        "toggled": true
+      }
+    },
+    {
+      "id": "G11",
+      "name": "Preview modal closes and restores keyboard focus",
+      "outcome": "passed",
+      "ms": 419,
+      "evidence": {
+        "escapeCloses": true,
+        "focusReturned": true
+      }
+    },
+    {
+      "id": "G12",
+      "name": "Multiple screenshots remain in sync with the modal",
+      "outcome": "passed",
+      "ms": 816,
+      "evidence": {
+        "startingScreenshot": "Planning process",
+        "wrappedTo": "Homepage"
+      }
+    },
+    {
+      "id": "M01",
+      "name": "320px viewport has no horizontal overflow",
+      "outcome": "passed",
+      "ms": 955,
+      "evidence": {
+        "windowWidth": 320,
+        "documentWidth": 320,
+        "bodyWidth": 320
+      }
+    },
+    {
+      "id": "M02",
+      "name": "390px viewport has no horizontal overflow",
+      "outcome": "passed",
+      "ms": 436,
+      "evidence": {
+        "windowWidth": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390
+      }
+    },
+    {
+      "id": "M03",
+      "name": "768px viewport has no horizontal overflow",
+      "outcome": "passed",
+      "ms": 445,
+      "evidence": {
+        "windowWidth": 768,
+        "documentWidth": 768,
+        "bodyWidth": 768
+      }
+    },
+    {
+      "id": "M04",
+      "name": "Mobile menu closes with Escape and restores focus",
+      "outcome": "passed",
+      "ms": 911,
+      "evidence": {
+        "expanded": false,
+        "focusReturned": true
+      }
+    },
+    {
+      "id": "M05",
+      "name": "Mobile menu opens a profile page and closes",
+      "outcome": "passed",
+      "ms": 1563,
+      "evidence": {
+        "route": "/experience",
+        "menuClosed": true
+      }
+    },
+    {
+      "id": "N01",
+      "name": "Desktop navigation updates active page",
+      "outcome": "passed",
+      "ms": 1005,
+      "evidence": {
+        "path": "/skills",
+        "ariaCurrent": "page"
+      }
+    },
+    {
+      "id": "N02",
+      "name": "Work anchor from a profile page",
+      "outcome": "passed",
+      "ms": 822,
+      "evidence": {
+        "hash": "#projects"
+      }
+    },
+    {
+      "id": "N03",
+      "name": "Footer Brandbooks anchor resolves",
+      "outcome": "passed",
+      "ms": 566,
+      "evidence": {
+        "hash": "#brandbooks",
+        "targets": 1
+      }
+    },
+    {
+      "id": "N04",
+      "name": "Skip link receives first keyboard focus",
+      "outcome": "passed",
+      "ms": 492,
+      "evidence": {
+        "firstFocusedLink": "Skip to content",
+        "hash": "#main-content"
+      }
+    },
+    {
+      "id": "N05",
+      "name": "Header contact link reaches the contact section",
+      "outcome": "passed",
+      "ms": 589,
+      "evidence": {
+        "hash": "#contact"
+      }
+    },
+    {
+      "id": "N06",
+      "name": "Kuya Juan brandbook opens",
+      "outcome": "passed",
+      "ms": 992,
+      "evidence": {
+        "href": "/brandbooks/kuya-juan.html",
+        "status": 200,
+        "title": "Kuya Juan — Brand Guidelines"
+      }
+    },
+    {
+      "id": "N07",
+      "name": "BulSU MSC brandbook opens",
+      "outcome": "passed",
+      "ms": 1113,
+      "evidence": {
+        "href": "/brandbooks/bulsu-msc.html",
+        "status": 200,
+        "title": "BulSU MSC Brand Book"
+      }
+    },
+    {
+      "id": "R01",
+      "name": "/ renders",
+      "outcome": "passed",
+      "ms": 1207,
+      "evidence": {
+        "status": 200,
+        "heading": "Think Bigger. Think Bigger. Build Better. Build Better."
+      }
+    },
+    {
+      "id": "R02",
+      "name": "/about renders",
+      "outcome": "passed",
+      "ms": 2338,
+      "evidence": {
+        "status": 200,
+        "heading": "Curious by nature. A builder at heart. Curious by nature. A builder at heart."
+      }
+    },
+    {
+      "id": "R03",
+      "name": "/skills renders",
+      "outcome": "passed",
+      "ms": 288,
+      "evidence": {
+        "status": 200,
+        "heading": "The tools behind my work. The tools behind my work."
+      }
+    },
+    {
+      "id": "R04",
+      "name": "/experience renders",
+      "outcome": "passed",
+      "ms": 299,
+      "evidence": {
+        "status": 200,
+        "heading": "Learning by building. Learning by building."
+      }
+    },
+    {
+      "id": "R05",
+      "name": "Unknown route returns 404",
+      "outcome": "passed",
+      "ms": 175,
+      "evidence": {
+        "status": 404
+      }
+    },
+    {
+      "id": "V01",
+      "name": "View counter renders a mocked count",
+      "outcome": "passed",
+      "ms": 386,
+      "evidence": {
+        "mockedStatus": 200,
+        "text": "1,234 site views"
+      }
+    },
+    {
+      "id": "V02",
+      "name": "View counter handles a mocked service outage",
+      "outcome": "passed",
+      "ms": 1102,
+      "evidence": {
+        "mockedStatus": 503,
+        "text": "Site views unavailable"
+      }
+    }
+  ],
+  "diagnostics": []
+}

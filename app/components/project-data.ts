@@ -21,6 +21,31 @@ type Project = {
   screenshots: [Screenshot, ...Screenshot[]];
 };
 
+export const crescentsLab: Project = {
+  id: "crescents-lab",
+  title: "Crescents Lab",
+  category: "Fragrance brand website",
+  kind: "web",
+  description: "A fragrance catalog with an interactive 3D perfume bottle.",
+  points: [
+    "Interactive 3D bottle on the homepage",
+    "Fragrance catalog and scent guide",
+    "Product enquiry flow",
+  ],
+  stack: ["HTML5", "CSS", "Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "Vercel"],
+  href: "https://crescentslab.vercel.app/",
+  action: "Visit live site",
+  screenshots: [
+    {
+      src: "/project-previews/crescents-lab.webp",
+      alt: "Crescents Lab homepage showing the perfume bottle and Create scents with love headline",
+      caption: "Live homepage",
+      width: 1440,
+      height: 900,
+    },
+  ],
+};
+
 export const projects: Project[] = [
   {
     id: "fitplay",
@@ -80,30 +105,7 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    id: "crescents-lab",
-    title: "Crescents Lab",
-    category: "Fragrance brand website",
-    kind: "web",
-    description: "A fragrance catalog with an interactive 3D perfume bottle.",
-    points: [
-      "Interactive 3D bottle on the homepage",
-      "Fragrance catalog and scent guide",
-      "Product enquiry flow",
-    ],
-    stack: ["HTML5", "CSS", "Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "Vercel"],
-    href: "https://crescentslab.vercel.app/",
-    action: "Visit live site",
-    screenshots: [
-      {
-        src: "/project-previews/crescents-lab.webp",
-        alt: "Crescents Lab homepage showing the perfume bottle and Create scents with love headline",
-        caption: "Live homepage",
-        width: 1440,
-        height: 900,
-      },
-    ],
-  },
+  crescentsLab,
   {
     id: "argonavis",
     title: "ArgoNavis",
